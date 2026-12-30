@@ -8,12 +8,12 @@ ARCH     := -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
 FLAGS    := -Wall -O2 -mword-relocations -ffunction-sections $(ARCH) -D__3DS__ \
             -I$(CTRULIB)/include -I$(DEVKITPRO)/portlibs/3ds/include
 CFLAGS   := $(FLAGS)
-CXXFLAGS := $(FLAGS) -fno-rtti -std=gnu++17
+CXXFLAGS := $(FLAGS) -std=gnu++17
 LDFLAGS  := -specs=3dsx.specs $(ARCH)
 LIBS     := -L$(DEVKITPRO)/portlibs/3ds/lib -L$(CTRULIB)/lib \
-            -lcurl -lmbedtls -lmbedx509 -lmbedcrypto -lz -lcitro2d -lcitro3d -lctru -lm
+            -lcurl -lwebp -lsharpyuv -ljpeg -lpng -lmbedtls -lmbedx509 -lmbedcrypto -lz -lcitro2d -lcitro3d -lctru -lm
 
-OBJ := $(addprefix build/,main.o net.o md.o ws.o)
+OBJ := $(addprefix build/,main.o core.o util.o chat.o lists.o me.o editor.o img.o net.o md.o ws.o)
 
 all: build/OldChat3DS.3dsx
 build:

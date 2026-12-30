@@ -13,7 +13,7 @@ jobs:
         run: |
           set -o pipefail
           {
-            dkp-pacman -S --noconfirm --needed 3ds-curl 3ds-mbedtls 3ds-zlib citro2d citro3d 3dstools &&
+            dkp-pacman -S --noconfirm --needed 3ds-curl 3ds-mbedtls 3ds-zlib 3ds-libwebp 3ds-libjpeg-turbo 3ds-libpng citro2d citro3d 3dstools &&
             make
           } 2>&1 | tee build.log
       - name: Publish the result on the "build" branch

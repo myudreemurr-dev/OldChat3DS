@@ -11,8 +11,8 @@ extern "C" {
 }
 
 #define CA_FILE "romfs:/cacert.pem"
-#define AGENT "OldChat3DS/0.1"
-#define BODY_MAX (4 * 1024 * 1024)
+#define AGENT "OldChat3DS/0.2"
+#define BODY_MAX (6 * 1024 * 1024)
 #define IN_MAX (192 * 1024)
 #define SOC_SIZE 0x100000
 
@@ -139,6 +139,36 @@ bool net_call(const char *method, const std::string &url, const std::string &bod
     if (!run(c, headers, out, status, error, nullptr, true)) return false;
     return verdict(status, out, error);
 }
+bool net_upload(const std::string &jpeg, std::string &out, std::string &error) {
+    CURL *c = handle("https://neo.character.ai/character/v1/upload_character_avatar");
+    if (!c) { error = "Out of memory."; return false; }
+    curl_slist *headers = curl_slist_append(nullptr, (std::string("Authorization: Token ") + token).c_str());
+    curl_mime *form = curl_mime_init(c);
+    curl_mimepart *part = curl_mime_addpart(form);
+    curl_mime_name(part, "image");
+    curl_mime_filename(part, "avatar.jpg");
+    curl_mime_type(part, "image/jpeg");
+    curl_mime_data(part, jpeg.data(), jpeg.size());
+    curl_easy_setopt(c, CURLOPT_MIMEPOST, form);
+    long status;
+    bool sent = run(c, headers, out, status, error, nullptr, true);
+    curl_mime_free(form);
+    return sent && verdict(status, out, error);
+}
+bool net_public(const std::string &url, std::string &out, std::string &error,
+                const std::function<void(long long, long long)> &progress) {
+    CURL *c = handle(url);
+    if (!c) { error = "Out of memory."; return false; }
+    curl_easy_setopt(c, CURLOPT_FOLLOWLOCATION, 1L);
+    curl_easy_setopt(c, CURLOPT_PROTOCOLS_STR, "https");
+    curl_easy_setopt(c, CURLOPT_REDIR_PROTOCOLS_STR, "https");
+    long status;
+    bool big = (bool)progress;
+    if (!run(c, nullptr, out, status, error, big ? &progress : nullptr, big)) return false;
+    if (status != 200) { error = "HTTP " + std::to_string(status); return false; }
+    return true;
+}
+
 // ---- the WebSocket: curl does TLS, the handshake and the frames are ours
 #define PAUSE_US 20000
 #define SILENCE_MAX (60 * 1000000 / PAUSE_US)
