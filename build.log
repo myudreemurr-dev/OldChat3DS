@@ -1,0 +1,158 @@
+warning: 3ds-curl-8.4.0-1 is up to date -- skipping
+warning: 3ds-mbedtls-2.28.8-1 is up to date -- skipping
+warning: 3ds-zlib-1.3.1-1 is up to date -- skipping
+warning: 3ds-libjpeg-turbo-3.1.3-1 is up to date -- skipping
+warning: 3ds-libpng-1.6.53-1 is up to date -- skipping
+warning: citro2d-1.7.0-1 is up to date -- skipping
+warning: citro3d-1.7.1-2 is up to date -- skipping
+warning: 3dstools-1.3.1-3 is up to date -- skipping
+ there is nothing to do
+mkdir -p build romfs
+arm-none-eabi-g++ -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -std=gnu++17 -c source/main.cpp -o build/main.o
+arm-none-eabi-g++ -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -std=gnu++17 -c source/core.cpp -o build/core.o
+arm-none-eabi-g++ -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -std=gnu++17 -c source/util.cpp -o build/util.o
+arm-none-eabi-g++ -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -std=gnu++17 -c source/chat.cpp -o build/chat.o
+arm-none-eabi-g++ -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -std=gnu++17 -c source/lists.cpp -o build/lists.o
+arm-none-eabi-g++ -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -std=gnu++17 -c source/me.cpp -o build/me.o
+arm-none-eabi-g++ -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -std=gnu++17 -c source/editor.cpp -o build/editor.o
+arm-none-eabi-g++ -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -std=gnu++17 -c source/img.cpp -o build/img.o
+arm-none-eabi-g++ -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -std=gnu++17 -c source/net.cpp -o build/net.o
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -c source/md.c -o build/md.o
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -c source/ws.c -o build/ws.o
+mkdir -p build/webp/dec/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dec/alpha_dec.c -o build/webp/dec/alpha_dec.o
+mkdir -p build/webp/dec/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dec/buffer_dec.c -o build/webp/dec/buffer_dec.o
+mkdir -p build/webp/dec/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dec/frame_dec.c -o build/webp/dec/frame_dec.o
+mkdir -p build/webp/dec/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dec/idec_dec.c -o build/webp/dec/idec_dec.o
+mkdir -p build/webp/dec/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dec/io_dec.c -o build/webp/dec/io_dec.o
+mkdir -p build/webp/dec/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dec/quant_dec.c -o build/webp/dec/quant_dec.o
+mkdir -p build/webp/dec/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dec/tree_dec.c -o build/webp/dec/tree_dec.o
+mkdir -p build/webp/dec/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dec/vp8_dec.c -o build/webp/dec/vp8_dec.o
+mkdir -p build/webp/dec/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dec/vp8l_dec.c -o build/webp/dec/vp8l_dec.o
+mkdir -p build/webp/dec/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dec/webp_dec.c -o build/webp/dec/webp_dec.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/alpha_processing.c -o build/webp/dsp/alpha_processing.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/alpha_processing_mips_dsp_r2.c -o build/webp/dsp/alpha_processing_mips_dsp_r2.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/alpha_processing_neon.c -o build/webp/dsp/alpha_processing_neon.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/alpha_processing_sse2.c -o build/webp/dsp/alpha_processing_sse2.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/alpha_processing_sse41.c -o build/webp/dsp/alpha_processing_sse41.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/cpu.c -o build/webp/dsp/cpu.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/dec.c -o build/webp/dsp/dec.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/dec_clip_tables.c -o build/webp/dsp/dec_clip_tables.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/dec_mips32.c -o build/webp/dsp/dec_mips32.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/dec_mips_dsp_r2.c -o build/webp/dsp/dec_mips_dsp_r2.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/dec_msa.c -o build/webp/dsp/dec_msa.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/dec_neon.c -o build/webp/dsp/dec_neon.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/dec_sse2.c -o build/webp/dsp/dec_sse2.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/dec_sse41.c -o build/webp/dsp/dec_sse41.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/filters.c -o build/webp/dsp/filters.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/filters_mips_dsp_r2.c -o build/webp/dsp/filters_mips_dsp_r2.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/filters_msa.c -o build/webp/dsp/filters_msa.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/filters_neon.c -o build/webp/dsp/filters_neon.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/filters_sse2.c -o build/webp/dsp/filters_sse2.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/lossless.c -o build/webp/dsp/lossless.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/lossless_mips_dsp_r2.c -o build/webp/dsp/lossless_mips_dsp_r2.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/lossless_msa.c -o build/webp/dsp/lossless_msa.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/lossless_neon.c -o build/webp/dsp/lossless_neon.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/lossless_sse2.c -o build/webp/dsp/lossless_sse2.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/lossless_sse41.c -o build/webp/dsp/lossless_sse41.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/rescaler.c -o build/webp/dsp/rescaler.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/rescaler_mips32.c -o build/webp/dsp/rescaler_mips32.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/rescaler_mips_dsp_r2.c -o build/webp/dsp/rescaler_mips_dsp_r2.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/rescaler_msa.c -o build/webp/dsp/rescaler_msa.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/rescaler_neon.c -o build/webp/dsp/rescaler_neon.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/rescaler_sse2.c -o build/webp/dsp/rescaler_sse2.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/upsampling.c -o build/webp/dsp/upsampling.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/upsampling_mips_dsp_r2.c -o build/webp/dsp/upsampling_mips_dsp_r2.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/upsampling_msa.c -o build/webp/dsp/upsampling_msa.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/upsampling_neon.c -o build/webp/dsp/upsampling_neon.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/upsampling_sse2.c -o build/webp/dsp/upsampling_sse2.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/upsampling_sse41.c -o build/webp/dsp/upsampling_sse41.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/yuv.c -o build/webp/dsp/yuv.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/yuv_mips32.c -o build/webp/dsp/yuv_mips32.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/yuv_mips_dsp_r2.c -o build/webp/dsp/yuv_mips_dsp_r2.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/yuv_neon.c -o build/webp/dsp/yuv_neon.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/yuv_sse2.c -o build/webp/dsp/yuv_sse2.o
+mkdir -p build/webp/dsp/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/dsp/yuv_sse41.c -o build/webp/dsp/yuv_sse41.o
+mkdir -p build/webp/utils/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/utils/bit_reader_utils.c -o build/webp/utils/bit_reader_utils.o
+mkdir -p build/webp/utils/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/utils/bit_writer_utils.c -o build/webp/utils/bit_writer_utils.o
+mkdir -p build/webp/utils/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/utils/color_cache_utils.c -o build/webp/utils/color_cache_utils.o
+mkdir -p build/webp/utils/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/utils/filters_utils.c -o build/webp/utils/filters_utils.o
+mkdir -p build/webp/utils/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/utils/huffman_encode_utils.c -o build/webp/utils/huffman_encode_utils.o
+mkdir -p build/webp/utils/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/utils/huffman_utils.c -o build/webp/utils/huffman_utils.o
+mkdir -p build/webp/utils/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/utils/palette.c -o build/webp/utils/palette.o
+mkdir -p build/webp/utils/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/utils/quant_levels_dec_utils.c -o build/webp/utils/quant_levels_dec_utils.o
+mkdir -p build/webp/utils/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/utils/quant_levels_utils.c -o build/webp/utils/quant_levels_utils.o
+mkdir -p build/webp/utils/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/utils/random_utils.c -o build/webp/utils/random_utils.o
+mkdir -p build/webp/utils/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/utils/rescaler_utils.c -o build/webp/utils/rescaler_utils.o
+mkdir -p build/webp/utils/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/utils/thread_utils.c -o build/webp/utils/thread_utils.o
+mkdir -p build/webp/utils/
+arm-none-eabi-gcc -Wall -O2 -mword-relocations -ffunction-sections -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft -D__3DS__ -I/opt/devkitpro/libctru/include -I/opt/devkitpro/portlibs/3ds/include -Ithird_party/libwebp/src -Ithird_party/libwebp -w -c third_party/libwebp/src/utils/utils.c -o build/webp/utils/utils.o
+arm-none-eabi-gcc-ar rcs build/libwebp.a build/webp/dec/alpha_dec.o build/webp/dec/buffer_dec.o build/webp/dec/frame_dec.o build/webp/dec/idec_dec.o build/webp/dec/io_dec.o build/webp/dec/quant_dec.o build/webp/dec/tree_dec.o build/webp/dec/vp8_dec.o build/webp/dec/vp8l_dec.o build/webp/dec/webp_dec.o build/webp/dsp/alpha_processing.o build/webp/dsp/alpha_processing_mips_dsp_r2.o build/webp/dsp/alpha_processing_neon.o build/webp/dsp/alpha_processing_sse2.o build/webp/dsp/alpha_processing_sse41.o build/webp/dsp/cpu.o build/webp/dsp/dec.o build/webp/dsp/dec_clip_tables.o build/webp/dsp/dec_mips32.o build/webp/dsp/dec_mips_dsp_r2.o build/webp/dsp/dec_msa.o build/webp/dsp/dec_neon.o build/webp/dsp/dec_sse2.o build/webp/dsp/dec_sse41.o build/webp/dsp/filters.o build/webp/dsp/filters_mips_dsp_r2.o build/webp/dsp/filters_msa.o build/webp/dsp/filters_neon.o build/webp/dsp/filters_sse2.o build/webp/dsp/lossless.o build/webp/dsp/lossless_mips_dsp_r2.o build/webp/dsp/lossless_msa.o build/webp/dsp/lossless_neon.o build/webp/dsp/lossless_sse2.o build/webp/dsp/lossless_sse41.o build/webp/dsp/rescaler.o build/webp/dsp/rescaler_mips32.o build/webp/dsp/rescaler_mips_dsp_r2.o build/webp/dsp/rescaler_msa.o build/webp/dsp/rescaler_neon.o build/webp/dsp/rescaler_sse2.o build/webp/dsp/upsampling.o build/webp/dsp/upsampling_mips_dsp_r2.o build/webp/dsp/upsampling_msa.o build/webp/dsp/upsampling_neon.o build/webp/dsp/upsampling_sse2.o build/webp/dsp/upsampling_sse41.o build/webp/dsp/yuv.o build/webp/dsp/yuv_mips32.o build/webp/dsp/yuv_mips_dsp_r2.o build/webp/dsp/yuv_neon.o build/webp/dsp/yuv_sse2.o build/webp/dsp/yuv_sse41.o build/webp/utils/bit_reader_utils.o build/webp/utils/bit_writer_utils.o build/webp/utils/color_cache_utils.o build/webp/utils/filters_utils.o build/webp/utils/huffman_encode_utils.o build/webp/utils/huffman_utils.o build/webp/utils/palette.o build/webp/utils/quant_levels_dec_utils.o build/webp/utils/quant_levels_utils.o build/webp/utils/random_utils.o build/webp/utils/rescaler_utils.o build/webp/utils/thread_utils.o build/webp/utils/utils.o
+arm-none-eabi-g++ -specs=3dsx.specs -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft build/main.o build/core.o build/util.o build/chat.o build/lists.o build/me.o build/editor.o build/img.o build/net.o build/md.o build/ws.o build/libwebp.a -L/opt/devkitpro/portlibs/3ds/lib -L/opt/devkitpro/libctru/lib -lcurl -ljpeg -lpng -lmbedtls -lmbedx509 -lmbedcrypto -lz -lcitro2d -lcitro3d -lctru -lm -o build/OldChat3DS.elf
+smdhtool --create "OldChat" "Character.AI client" "myudreemurr-dev" assets/icon.png build/OldChat3DS.smdh
+curl -fsS https://curl.se/ca/cacert.pem -o romfs/cacert.pem
+3dsxtool build/OldChat3DS.elf build/OldChat3DS.3dsx --smdh=build/OldChat3DS.smdh --romfs=romfs
