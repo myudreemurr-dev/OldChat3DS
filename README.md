@@ -50,7 +50,7 @@ They are taken from `DCIM` (camera photos saved on the SD card) or `3ds/OldChat/
 Releases must carry `OldChat3DS.3dsx` and be tagged with the plain version number (e.g. `0.2`).
 
 ## Build
-devkitARM with `3ds-curl`, `3ds-mbedtls`, `3ds-libwebp`, `3ds-libjpeg-turbo`, `3ds-libpng` and `citro2d`, then `make`.
-GitHub Actions builds it and puts the result on the `build` branch.
+devkitARM with `3ds-curl`, `3ds-mbedtls`, `3ds-libjpeg-turbo`, `3ds-libpng` and `citro2d`, then `make`.
+libwebp (BSD license, in `third_party/`) is built with it. GitHub Actions builds it and puts the result on the `build` branch.
 
 Not affiliated with Character.AI or Nintendo. MIT license.
