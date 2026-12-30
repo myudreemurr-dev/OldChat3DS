@@ -1,0 +1,31 @@
+name: Build 3DSX
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkitarm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: bash
+        run: |
+          set -o pipefail
+          {
+            dkp-pacman -S --noconfirm --needed 3ds-curl 3ds-mbedtls 3ds-zlib citro2d citro3d 3dstools &&
+            make
+          } 2>&1 | tee build.log
+      - name: Publish the result on the "build" branch
+        if: always()
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir /tmp/out && cp build.log /tmp/out/
+          cp build/OldChat3DS.3dsx /tmp/out/ 2>/dev/null || true
+          cd /tmp/out
+          git init -q -b build
+          git add -A
+          git -c user.name=github-actions -c user.email=actions@users.noreply.github.com commit -qm "Build of ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" build
