@@ -6,11 +6,11 @@ include $(DEVKITARM)/3ds_rules
 
 ARCH     := -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
 FLAGS    := -Wall -O2 -mword-relocations -ffunction-sections $(ARCH) -D__3DS__ \
-            -I$(CTRULIB)/include -I$(PORTLIBS_PATH)/3ds/include
+            -I$(CTRULIB)/include -I$(DEVKITPRO)/portlibs/3ds/include
 CFLAGS   := $(FLAGS)
 CXXFLAGS := $(FLAGS) -fno-rtti -std=gnu++17
 LDFLAGS  := -specs=3dsx.specs $(ARCH)
-LIBS     := -L$(PORTLIBS_PATH)/3ds/lib -L$(CTRULIB)/lib \
+LIBS     := -L$(DEVKITPRO)/portlibs/3ds/lib -L$(CTRULIB)/lib \
             -lcurl -lmbedtls -lmbedx509 -lmbedcrypto -lz -lcitro2d -lcitro3d -lctru -lm
 
 OBJ := $(addprefix build/,main.o net.o md.o ws.o)
